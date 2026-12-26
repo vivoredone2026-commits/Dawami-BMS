@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071629">
+<title>DAWAMI BMS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071629;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(135deg,#102e50,#071629);border-bottom:1px solid #24476b}
+h1{margin:0;color:#65c7ff;font-size:27px}
+header p{color:#a9c5dc;margin:8px 0 0}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:#10243b;border:1px solid #244463;border-radius:18px;padding:17px;margin-bottom:14px}
+.label{color:#9cb8d0;font-size:13px}
+.big{font-size:32px;font-weight:bold;margin:10px 0;color:#69c9ff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status{text-align:center;padding:22px}
+.status h2{font-size:25px;margin:8px}
+button{border:0;border-radius:12px;padding:13px;background:#168bd0;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #34536e;background:#071629;color:white;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{padding:10px 2px;border-radius:8px;background:#18314b;font-size:12px}
+.work{background:#087b65}
+.off{background:#285d9b}
+.today{outline:2px solid #ffd36b}
+.muted{color:#9cb8d0;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇩🇿 DAWAMI BMS</h1>
+<p>نظام متابعة المناوبة · 4×4</p>
+</header>
+<main>
+<div class="card status">
+<div class="label">حالتك اليوم</div>
+<h2 id="state">---</h2>
+<div class="big" id="remaining">--</div>
+<div class="muted">يوم متبقٍ في الفترة الحالية</div>
+</div>
+
+<div class="stats">
+<div class="card">
+<div class="label">أيام العمل</div>
+<div class="big" id="workCount">4</div>
+</div>
+<div class="card">
+<div class="label">أيام العطلة</div>
+<div class="big" id="offCount">4</div>
+</div>
+</div>
+
+<div class="card">
+<h3>📅 التقويم الشهري</h3>
+<div class="row">
+<button onclick="changeMonth(-1)">السابق</button>
+<strong id="month"></strong>
+<button onclick="changeMonth(1)">التالي</button>
+</div>
+<br>
+<div class="days" id="calendar"></div>
+<p class="muted">🟩 عمل &nbsp; 🟦 عطلة &nbsp; 🟨 اليوم</p>
+</div>
+
+<div class="card">
+<h3>⚙️ إعدادات la relève</h3>
+<label class="label">تاريخ بداية دورة العمل (أول يوم عمل)</label>
+<input type="date" id="start">
+<button onclick="save()">حفظ الإعدادات</button>
+<p class="muted">نظام 4 أيام عمل ثم 4 أيام عطلة، يتكرر تلقائياً.</p>
+</div>
+<div class="card">
+<h3>🇩🇿 DAWAMI BMS</h3>
+<p class="muted">جميع الحقوق محفوظة · تطبيقك الخاص</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let now=new Date(),shown=new Date(now.getFullYear(),now.getMonth(),1);
+let start=localStorage.getItem("bmsStart");
+if(!start){start=new Date(now.getFullYear(),now.getMonth(),now.getDate()).toISOString().slice(0,10);localStorage.setItem("bmsStart",start)}
+$("start").value=start;
+function info(date){
+let base=new Date(start+"T12:00:00");
+let d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+let diff=Math.floor((d-base)/86400000);
+let pos=((diff%8)+8)%8;
+return {work:pos<4,remaining:pos<4?4-pos:8-pos};
+}
+function update(){
+let x=info(now);
+$("state").textContent=x.work?"🟢 يوم عمل":"🔵 يوم عطلة";
+$("remaining").textContent=x.remaining;
+$("workCount").textContent=4;
+$("offCount").textContent=4;
+render();
+}
+function render(){
+$("month").textContent=shown.toLocaleDateString("ar-DZ",{month:"long",year:"numeric"});
+let days=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+$("calendar").innerHTML=days.map(d=>`<div class="muted">${d.slice(0,2)}</div>`).join("");
+let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay();
+for(let i=0;i<first;i++)$("calendar").innerHTML+='<div></div>';
+let count=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+for(let i=1;i<=count;i++){
+let d=new Date(shown.getFullYear(),shown.getMonth(),i),x=info(d);
+let c="day "+(x.work?"work":"off")+(d.toDateString()===now.toDateString()?" today":"");
+$("calendar").innerHTML+=`<div class="${c}">${i}</div>`;
+}
+}
+function changeMonth(n){shown.setMonth(shown.getMonth()+n);render()}
+function save(){
+start=$("start").value;
+if(!start){alert("اختر تاريخ la relève");return}
+localStorage.setItem("bmsStart",start);
+update();
+alert("تم حفظ الإعدادات بنجاح");
+}
+update();
+</script>
+</body>
+</html>
