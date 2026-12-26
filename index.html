@@ -3,189 +3,514 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071629">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061c49">
 <title>DAWAMI BMS</title>
 <style>
+:root{
+--navy:#061b46;--navy2:#09285f;--green:#00c84a;
+--blue:#0875f5;--gold:#ffc629;--white:#fff;--line:#5276ad
+}
 *{box-sizing:border-box}
-body{margin:0;background:#061426;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 15px;background:linear-gradient(130deg,#123e68,#071629);text-align:center;border-bottom:1px solid #28517a}
-.logo{font-size:13px;color:#a8cce9;letter-spacing:2px}
-h1{font-size:29px;margin:8px;color:#72ceff}
-header p{margin:5px;color:#b5c9da;font-size:13px}
-main{max-width:620px;margin:auto;padding:13px}
-.card{background:linear-gradient(145deg,#122b45,#0b1e33);border:1px solid #244562;border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 5px 16px #0003}
-.status{text-align:center;padding:20px}
-.status h2{font-size:23px;margin:10px}
-.big{font-size:34px;color:#68caff;font-weight:bold}
-.small{font-size:12px;color:#a5bdd3}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stats .card{text-align:center;margin:0}
-.stats .big{font-size:27px;margin-top:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button{border:0;border-radius:10px;padding:10px 14px;background:#147dbb;color:white;font-weight:bold}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{background:#203951;border-radius:8px;min-height:42px;padding:10px 2px;font-size:13px;cursor:pointer}
-.work{background:#08765d}
-.off{background:#285d91}
-.holiday{background:#a36b18;color:#fff}
-.today{outline:2px solid #fff}
-.week{font-size:11px;color:#9db9d0;padding:6px 0}
-.legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;font-size:11px;color:#b8cce0;margin-top:13px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
-.info{text-align:center;padding:10px;color:#ffd779;font-size:13px;min-height:35px}
-input{width:100%;padding:12px;border-radius:9px;border:1px solid #35536f;background:#061426;color:white;margin:10px 0}
-.settings{display:none}
+body{
+margin:0;padding:10px;max-width:1100px;margin:auto;
+background:radial-gradient(ellipse at 50% 0,#174c91 0,#071d49 42%,#041536 100%);
+color:white;font-family:Tahoma,Arial,sans-serif
+}
+.app{border:2px solid #7899c7;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#09265d,#041536);box-shadow:0 0 28px #0009}
+.top{
+min-height:145px;padding:15px 20px;display:grid;
+grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:10px;
+background:linear-gradient(90deg,#06183d99,#06183d22),linear-gradient(135deg,#174c91,#071d49)
+}
+.flag{font-size:56px;text-shadow:0 3px 8px #000}
+.brand{text-align:center}
+.brand h1{font-size:clamp(30px,6vw,55px);margin:0;font-weight:900;text-shadow:0 3px 4px #000}
+.brand h1 b{color:var(--gold)}
+.brand p{font-size:clamp(12px,2.3vw,19px);font-weight:bold;margin:8px 0}
+.gear{text-align:left;font-size:28px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px 16px;align-items:stretch}
+.tile{border-radius:25px;padding:12px 10px;text-align:center;border:3px solid #ffffff50;box-shadow:0 5px 14px #0007;display:flex;flex-direction:column;justify-content:center;min-height:126px}
+.tile.green{background:linear-gradient(135deg,#00a83c,#00622c)}
+.tile.blue{background:linear-gradient(135deg,#1686ff,#0042b8)}
+.tile.center{background:radial-gradient(circle,#0b244e,#04132e);border:6px solid #13d64c;border-radius:50%;min-height:150px;max-width:190px;justify-self:center;width:100%}
+.tile .label{font-weight:bold;font-size:clamp(12px,2vw,18px)}
+.tile strong{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:5px}
+.tile small{font-size:12px}
+.return{margin:0 auto 12px;width:min(92%,760px);border:2px solid #6f91c6;border-radius:30px;background:#071a3c;padding:10px;text-align:center;font-weight:bold;font-size:clamp(12px,2.1vw,18px)}
+.return span{color:var(--gold)}
+.main{padding:0 12px 12px}
+.panel{background:linear-gradient(145deg,#0b2b68,#061a43);border:3px solid #7195cb;border-radius:24px;overflow:hidden;box-shadow:0 5px 15px #0008}
+.monthhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:clamp(18px,3vw,28px);font-weight:bold}
+.monthhead button{background:#071b43;color:white;border:1px solid #6487bb;border-radius:15px;font-size:22px;padding:3px 15px}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:5px 9px}
+.week div{text-align:center;font-weight:bold;font-size:clamp(10px,1.5vw,15px);padding:6px 0}
+.day{min-width:0;min-height:clamp(43px,7vw,65px);border-radius:12px;border:1px solid #6a9ad4;background:#075bd4;color:white;font-weight:bold;font-size:clamp(14px,2.7vw,24px);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;padding:2px;cursor:pointer}
+.day.work{background:linear-gradient(#00bd43,#00852f);border-color:#4cff85}
+.day.rest{background:linear-gradient(#0878f7,#0649c3)}
+.day.holiday{background:linear-gradient(145deg,#b9820b,#70500b)!important;border:2px solid #ffdc65!important;color:#fff4c5}
+.day.holiday:after{content:"★";position:absolute;top:1px;left:4px;color:#ffe36a;font-size:10px}
+.day.today{outline:3px solid #ffe34c;box-shadow:0 0 12px #ffe34c}
+.day.blank{visibility:hidden}
+.day small{font-size:9px;margin-top:3px}
+.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;padding:10px;font-size:12px;color:#d6e5ff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
+.note{font-size:12px;color:#c5d5ef;text-align:center;padding:12px;line-height:1.8;min-height:40px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 12px 12px}
+.feature{border-radius:20px;padding:12px 8px;text-align:center;border:2px solid #ffffff55;min-height:110px;font-weight:bold;box-shadow:0 4px 12px #0008}
+.feature:nth-child(1){background:linear-gradient(135deg,#7124d8,#300b82)}
+.feature:nth-child(2){background:linear-gradient(135deg,#ff9e00,#c34b00)}
+.feature:nth-child(3){background:linear-gradient(135deg,#00b8bb,#00616d)}
+.feature:nth-child(4){background:linear-gradient(135deg,#1255a9,#062b63)}
+.feature .emoji{font-size:28px;display:block}
+.feature p{font-size:12px;font-weight:normal;margin:7px 0}
+.feature button{border:0;border-radius:20px;padding:8px 10px;background:#071b46;color:white;font-weight:bold}
+.settings{padding:15px;display:none;background:#061a43;border-top:2px solid #7195cb}
 .settings.show{display:block}
+.settings label{display:block;margin:12px 0 5px;font-size:14px}
+.settings input,.settings textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #7195cb;background:#06132d;color:white;font:inherit}
+.settings textarea{min-height:95px;resize:vertical}
+.settings button,.action{padding:11px 16px;border:0;border-radius:10px;background:#00bd50;color:#03230e;font-weight:bold;margin-top:12px}
+.secondary{background:#0875f5!important;color:white!important}
+.info{font-size:12px;color:#c5d5ef;line-height:1.8}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:#071329;border-top:2px solid #6986b2}
+.nav button{border:0;border-left:1px solid #2b4267;border-radius:0;background:transparent;color:white;padding:10px 2px;font-size:12px;font-weight:bold}
+.nav button.active{background:#0751b6}
+.nav span{display:block;font-size:22px;margin-bottom:4px}
+footer{text-align:center;color:#a6c1e4;font-size:11px;padding:15px}
+@media(max-width:650px){
+body{padding:4px}.app{border-radius:15px}
+.top{min-height:110px;padding:10px;grid-template-columns:.6fr 2fr .5fr}
+.flag{font-size:36px}.summary{gap:5px;padding:8px}
+.tile{min-height:100px;padding:6px 3px;border-radius:15px}
+.tile.center{min-height:110px;border-width:4px}
+.main{padding:0 6px 8px}
+.week,.days{gap:3px;padding:3px 5px}
+.day{min-height:44px;border-radius:8px}
+.features{grid-template-columns:repeat(2,1fr);gap:6px;padding:0 7px 8px}
+.feature{min-height:105px;padding:8px 5px}
+.return{width:96%;margin-bottom:8px}
+.nav button{font-size:10px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">🇩🇿 ALGERIA · 4×4 SYSTEM</div>
-<h1>DAWAMI BMS</h1>
-<p>نظام متابعة العمل والمناوبة</p>
+<div class="app">
+
+<header class="top">
+ <div class="flag">🇩🇿</div>
+ <div class="brand">
+  <h1>دوامي <b>BMS</b></h1>
+  <p>نظام العمل والعطلة بكل سهولة</p>
+ </div>
+ <div class="gear">⚙️</div>
 </header>
 
-<main>
-<div class="card status">
-<div class="small">حالتك المهنية اليوم</div>
-<h2 id="state">---</h2>
-<div class="big" id="remaining">--</div>
-<div class="small" id="period">الأيام المتبقية</div>
+<section class="summary">
+ <div class="tile green">
+  <div class="label">أيام العمل المتبقية</div>
+  <strong id="workRemain">—</strong>
+  <small>يوم</small>
+ </div>
+ <div class="tile center">
+  <div style="font-size:27px">💼</div>
+  <div class="label" id="phase">حالة الدوام</div>
+  <strong id="phaseWord" style="font-size:24px">—</strong>
+  <small id="cycleLabel">الدورة</small>
+ </div>
+ <div class="tile blue">
+  <div class="label">أيام العطلة المتبقية</div>
+  <strong id="restRemain">—</strong>
+  <small>يوم</small>
+ </div>
+</section>
+
+<div class="return">
+ 📅 تاريخ الرجوع للعمل: <span id="returnDate">—</span>
 </div>
 
-<div class="stats">
-<div class="card">
-<div class="small">🟢 أيام العمل</div>
-<div class="big">04</div>
-</div>
-<div class="card">
-<div class="small">🔵 أيام العطلة</div>
-<div class="big">04</div>
-</div>
-</div>
-
-<div class="card">
-<div class="row">
-<button onclick="monthChange(-1)">❮</button>
-<strong id="month"></strong>
-<button onclick="monthChange(1)">❯</button>
-</div>
-<br>
-<div class="days" id="calendar"></div>
-<div class="legend">
-<span><i class="dot" style="background:#08765d"></i>عمل</span>
-<span><i class="dot" style="background:#285d91"></i>عطلة</span>
-<span><i class="dot" style="background:#a36b18"></i>عيد</span>
-<span>⬜ اليوم</span>
-</div>
-<div class="info" id="dayInfo">اضغط على يوم لمعرفة التفاصيل</div>
-</div>
-
-<div class="card">
-<div class="row">
-<strong>⚙️ إعدادات la relève</strong>
-<button onclick="toggleSettings()">تعديل</button>
-</div>
-<div class="settings" id="settings">
-<label class="small">تاريخ أول يوم عمل في الدورة</label>
-<input type="date" id="start">
-<button onclick="save()">حفظ</button>
-</div>
-</div>
-
-<div class="small" style="text-align:center;padding:12px">
-DAWAMI BMS · 🇩🇿 الجزائر
-</div>
+<main class="main">
+ <section class="panel">
+  <div class="monthhead">
+   <button id="prev" aria-label="الشهر السابق">‹</button>
+   <span id="monthTitle">—</span>
+   <button id="next" aria-label="الشهر التالي">›</button>
+  </div>
+  <div class="week">
+   <div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div>
+   <div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="legend">
+   <span><i class="dot" style="background:#00bd43"></i>عمل</span>
+   <span><i class="dot" style="background:#0878f7"></i>عطلة</span>
+   <span><i class="dot" style="background:#ffc629"></i>عيد أو مناسبة</span>
+   <span>🟡 إطار أصفر: اليوم</span>
+  </div>
+  <div class="note" id="picked">اضغط على أي يوم لمعرفة حالته</div>
+ </section>
 </main>
+
+<section class="features">
+ <div class="feature">
+  <span class="emoji">📊</span>إحصائيات شاملة
+  <p>أيام العمل والعطلة خلال السنة</p>
+  <button onclick="showStats()">عرض التفاصيل</button>
+ </div>
+ <div class="feature">
+  <span class="emoji">🔔</span>تنبيهات ذكية
+  <p>تذكير عند العودة للعمل</p>
+  <button onclick="notifyMe()">تفعيل التنبيهات</button>
+ </div>
+ <div class="feature">
+  <span class="emoji">🔄</span>تغيير la relève
+  <p>تعديل تاريخ بداية الدورة</p>
+  <button onclick="openSettings()">تعديل الآن ✎</button>
+ </div>
+ <div class="feature">
+  <span class="emoji">⚙️</span>إعدادات الدوام
+  <p>تغيير أيام العمل والعطلة</p>
+  <button onclick="openSettings()">الإعدادات</button>
+ </div>
+</section>
+
+<section class="settings" id="settings">
+ <h3>⚙️ إعدادات نظام الدوام</h3>
+
+ <label for="start">تاريخ بداية la relève (أول يوم عمل)</label>
+ <input type="date" id="start">
+
+ <label for="work">عدد أيام العمل</label>
+ <input type="number" id="work" min="1" max="90" inputmode="numeric">
+
+ <label for="rest">عدد أيام العطلة</label>
+ <input type="number" id="rest" min="1" max="90" inputmode="numeric">
+
+ <h3 style="margin-top:22px">🇩🇿 المناسبات الدينية والإضافية</h3>
+ <p class="info">أضف كل مناسبة في سطر بهذا الشكل: التاريخ|اسم المناسبة. مثال: 2027-03-10|عيد الفطر. التواريخ الدينية تقديرية ويجب مراجعتها حسب الإعلان الرسمي.</p>
+ <label for="customEvents">المناسبات الإضافية</label>
+ <textarea id="customEvents" placeholder="2027-03-10|عيد الفطر&#10;2027-05-17|عيد الأضحى"></textarea>
+
+ <button onclick="saveSettings()">💾 حفظ جميع التغييرات</button>
+ <button class="secondary" onclick="resetSettings()">استعادة الإعدادات الافتراضية</button>
+ <p class="info">يتم حفظ إعداداتك على هذا الهاتف والمتصفح.</p>
+</section>
+
+<nav class="nav">
+ <button onclick="showStats()"><span>▥</span>إحصائيات</button>
+ <button onclick="scrollCalendar()"><span>▦</span>التقويم</button>
+ <button class="active" onclick="goHome()"><span>⌂</span>الرئيسية</button>
+ <button onclick="openSettings()"><span>⚙</span>الإعدادات</button>
+ <button onclick="showInfo()"><span>ⓘ</span>معلومات</button>
+</nav>
+
+<footer>DAWAMI BMS • تنظيم أفضل لحياة أريح 🇩🇿</footer>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
-let today=new Date();
-let shown=new Date(today.getFullYear(),today.getMonth(),1);
-let start=localStorage.getItem("bmsStart");
-if(!start){
-start=new Date(today.getFullYear(),today.getMonth(),today.getDate()).toISOString().slice(0,10);
-localStorage.setItem("bmsStart",start);
-}
-$("start").value=start;
 
-const fixed=[
-["01-01","رأس السنة الميلادية"],
-["01-12","يناير الأمازيغي"],
-["05-01","عيد العمال"],
-["07-05","عيد الاستقلال والشباب"],
-["11-01","ذكرى اندلاع الثورة"]
-];
+const defaults={
+ start:"2026-12-31",
+ work:28,
+ rest:28,
+ customEvents:""
+};
 
-// تواريخ دينية تقديرية لسنة 2026، يجب مراجعتها حسب الإعلان الرسمي
-const religious=[
-["2026-01-01","رأس السنة الهجرية"],
-["2026-03-20","عيد الفطر"],
-["2026-05-27","عيد الأضحى"],
-["2026-06-16","رأس السنة الهجرية"],
-["2026-06-25","عاشوراء"],
-["2026-08-25","المولد النبوي"]
-];
+let start=defaults.start;
+let w=defaults.work;
+let r=defaults.rest;
+let customEvents="";
+let view=new Date();
+view=new Date(view.getFullYear(),view.getMonth(),1);
 
-function key(d){
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nationalHolidays={
+ "01-01":"رأس السنة الميلادية",
+ "01-12":"رأس السنة الأمازيغية",
+ "05-01":"عيد العمال",
+ "07-05":"عيد الاستقلال والشباب",
+ "11-01":"ذكرى الثورة"
+};
+
+function dateFromISO(s){
+ const a=s.split("-").map(Number);
+ return new Date(a[0],a[1]-1,a[2]);
 }
-function holiday(d){
-let k=key(d);
-let r=religious.find(x=>x[0]===k);
-if(r)return r[1];
-let f=fixed.find(x=>x[0]===k.slice(5));
-return f?f[1]:null;
+
+function iso(date){
+ return date.getFullYear()+"-"+
+ String(date.getMonth()+1).padStart(2,"0")+"-"+
+ String(date.getDate()).padStart(2,"0");
 }
-function shift(d){
-let base=new Date(start+"T12:00:00");
-let day=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
-let diff=Math.floor((day-base)/86400000);
-let p=((diff%8)+8)%8;
-return {work:p<4,left:p<4?4-p:8-p};
+
+function addDays(date,n){
+ const x=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ x.setDate(x.getDate()+n);
+ return x;
 }
-function update(){
-let x=shift(today);
-$("state").textContent=x.work?"🟢 في فترة العمل":"🔵 في فترة العطلة";
-$("remaining").textContent=x.left+" أيام";
-$("period").textContent=x.work?"متبقية حتى بداية العطلة":"متبقية حتى la relève";
-render();
+
+function dayDiff(a,b){
+ const x=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate());
+ const y=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate());
+ return Math.round((x-y)/86400000);
 }
+
+function fmt(date){
+ return date.toLocaleDateString("ar-DZ",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ });
+}
+
+function getCustomEvents(){
+ const result={};
+ customEvents.split("\n").forEach(line=>{
+  const parts=line.split("|");
+  if(parts.length<2)return;
+  const date=parts[0].trim();
+  const name=parts.slice(1).join("|").trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&name){
+   result[date]=name;
+  }
+ });
+ return result;
+}
+
+function getHoliday(dateString){
+ const date=dateFromISO(dateString);
+ const key=String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+ const custom=getCustomEvents();
+ return custom[dateString]||nationalHolidays[key]||"";
+}
+
+function calc(dateString){
+ const date=dateFromISO(dateString);
+ const first=dateFromISO(start);
+ const delta=dayDiff(date,first);
+ const cycle=w+r;
+
+ if(delta<0){
+  return {before:true,work:false,left:-delta,position:0};
+ }
+
+ const position=delta%cycle;
+ const isWork=position<w;
+
+ return {
+  before:false,
+  work:isWork,
+  left:isWork?w-position:cycle-position,
+  position:position
+ };
+}
+
+function nextWorkDate(today,info){
+ const first=dateFromISO(start);
+ if(info.before)return first;
+
+ const delta=dayDiff(today,first);
+ const cycle=w+r;
+ const cycleStart=addDays(first,Math.floor(delta/cycle)*cycle);
+ const position=delta%cycle;
+
+ if(position<w){
+  return addDays(cycleStart,w);
+ }
+ return addDays(cycleStart,cycle);
+}
+
+function updateSummary(){
+ const now=new Date();
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const info=calc(iso(today));
+
+ $("phaseWord").textContent=info.before?"قبل البداية":info.work?"العمل":"العطلة";
+ $("phase").textContent=info.before?"حالة الدورة":"أنت حالياً في";
+ $("workRemain").textContent=info.work?info.left:0;
+ $("restRemain").textContent=info.work||info.before?0:info.left;
+ $("cycleLabel").textContent=info.before
+  ?"بداية العمل بعد "+info.left+" يوم"
+  :"اليوم "+(info.position+1)+" من "+(w+r);
+
+ const next=nextWorkDate(today,info);
+ $("returnDate").textContent=fmt(next);
+}
+
+function renderCalendar(){
+ const year=view.getFullYear();
+ const month=view.getMonth();
+ const first=new Date(year,month,1);
+ const total=new Date(year,month+1,0).getDate();
+
+ $("monthTitle").textContent=view.toLocaleDateString("ar-DZ",{
+  month:"long",year:"numeric"
+ });
+
+ const today=new Date();
+ const todayString=iso(today);
+ let html="";
+
+ for(let i=0;i<first.getDay();i++){
+  html+='<div class="day blank"></div>';
+ }
+
+ for(let n=1;n<=total;n++){
+  const date=new Date(year,month,n);
+  const dateString=iso(date);
+  const info=calc(dateString);
+  const holiday=getHoliday(dateString);
+  let cls=info.work?"work":"rest";
+
+  if(info.before)cls="rest";
+  if(holiday)cls="holiday";
+  if(dateString===todayString)cls+=" today";
+
+  html+=`<button type="button" class="day ${cls}" onclick="pickDay('${dateString}')">
+   <span>${n}</span>
+   <small>${holiday?"عيد":info.before?"—":info.work?"عمل":"عطلة"}</small>
+  </button>`;
+ }
+
+ $("days").innerHTML=html;
+}
+
+function pickDay(s){
+ const info=calc(s);
+ const holiday=getHoliday(s);
+ const date=dateFromISO(s);
+
+ let status=info.before
+  ?"قبل بداية الدورة"
+  :info.work?"يوم عمل":"يوم عطلة";
+
+ $("picked").textContent=fmt(date)+" — "+status+
+  (holiday?" ★ "+holiday:"");
+}
+
 function render(){
-$("month").textContent=shown.toLocaleDateString("ar-DZ",{month:"long",year:"numeric"});
-let names=["أحد","إثن","ثلا","أرب","خمي","جمع","سبت"];
-$("calendar").innerHTML=names.map(n=>`<div class="week">${n}</div>`).join("");
-let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay();
-for(let i=0;i<first;i++)$("calendar").innerHTML+="<div></div>";
-let total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
-for(let i=1;i<=total;i++){
-let d=new Date(shown.getFullYear(),shown.getMonth(),i);
-let h=holiday(d),s=shift(d);
-let cls="day "+(h?"holiday":s.work?"work":"off");
-if(d.toDateString()===today.toDateString())cls+=" today";
-$("calendar").innerHTML+=`<div class="${cls}" onclick="selectDay('${key(d)}')">${i}</div>`;
+ updateSummary();
+ renderCalendar();
 }
+
+function saveSettings(){
+ const ns=$("start").value;
+ const nw=Number($("work").value);
+ const nr=Number($("rest").value);
+ const events=$("customEvents").value;
+
+ if(!ns||!Number.isInteger(nw)||!Number.isInteger(nr)||
+ nw<1||nr<1||nw>90||nr>90){
+  alert("تحقق من التاريخ وأدخل عدد أيام صحيحاً بين 1 و90.");
+  return;
+ }
+
+ start=ns;
+ w=nw;
+ r=nr;
+ customEvents=events;
+
+ const data={start,w,r,customEvents};
+ try{
+  localStorage.setItem("dawamiBMS",JSON.stringify(data));
+ }catch(e){
+  alert("تعذر حفظ الإعدادات على الهاتف.");
+  return;
+ }
+
+ render();
+ alert("تم حفظ إعدادات الدوام بنجاح ✅");
+ $("settings").classList.remove("show");
 }
-function selectDay(k){
-let d=new Date(k+"T12:00:00"),h=holiday(d),s=shift(d);
-$("dayInfo").textContent=h?"🎉 "+h:"📅 "+(s.work?"يوم عمل":"يوم عطلة");
+
+function loadSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("dawamiBMS"));
+  if(saved){
+   if(typeof saved.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(saved.start))start=saved.start;
+   if(Number.isInteger(Number(saved.w))&&saved.w>=1&&saved.w<=90)w=Number(saved.w);
+   if(Number.isInteger(Number(saved.r))&&saved.r>=1&&saved.r<=90)r=Number(saved.r);
+   if(typeof saved.customEvents==="string")customEvents=saved.customEvents;
+  }
+ }catch(e){}
+
+ $("start").value=start;
+ $("work").value=w;
+ $("rest").value=r;
+ $("customEvents").value=customEvents;
 }
-function monthChange(n){
-shown.setMonth(shown.getMonth()+n);
+
+function resetSettings(){
+ if(!confirm("هل تريد استعادة إعدادات الدوام الافتراضية؟"))return;
+ start=defaults.start;
+ w=defaults.work;
+ r=defaults.rest;
+ customEvents=defaults.customEvents;
+ $("start").value=start;
+ $("work").value=w;
+ $("rest").value=r;
+ $("customEvents").value="";
+ saveSettings();
+}
+
+function changeMonth(amount){
+ view=new Date(view.getFullYear(),view.getMonth()+amount,1);
+ renderCalendar();
+}
+
+function openSettings(){
+ $("settings").classList.toggle("show");
+ $("settings").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function scrollCalendar(){
+ document.querySelector(".panel").scrollIntoView({behavior:"smooth"});
+}
+
+function goHome(){
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showStats(){
+ const year=new Date().getFullYear();
+ const first=new Date(year,0,1);
+ const total=new Date(year+1,0,1)-first;
+ const days=total/86400000;
+ let workDays=0,restDays=0;
+
+ for(let i=0;i<days;i++){
+  const date=addDays(first,i);
+  if(calc(iso(date)).work)workDays++;
+  else restDays++;
+ }
+
+ alert("إحصائيات سنة "+year+
+ "\nأيام العمل: "+workDays+
+ "\nأيام العطلة: "+restDays+
+ "\nمجموع الأيام: "+days);
+}
+
+function notifyMe(){
+ if(!("Notification" in window)){
+  alert("المتصفح لا يدعم التنبيهات.");
+  return;
+ }
+ Notification.requestPermission().then(permission=>{
+  if(permission==="granted"){
+   alert("تم السماح بالتنبيهات. ملاحظة: التنبيه التلقائي يحتاج تشغيل التطبيق أو إعداد تذكير في الهاتف.");
+  }else{
+   alert("لم يتم السماح بالتنبيهات.");
+  }
+ });
+}
+
+function showInfo(){
+ alert("DAWAMI BMS\nتطبيق تنظيم أيام العمل والعطلة.\nيمكنك تغيير دورة الدوام وحفظها على هاتفك.");
+}
+
+$("prev").onclick=()=>changeMonth(-1);
+$("next").onclick=()=>changeMonth(1);
+
+loadSettings();
 render();
-}
-function toggleSettings(){
-$("settings").classList.toggle("show");
-}
-function save(){
-if(!$("start").value)return alert("اختر تاريخ la relève");
-start=$("start").value;
-localStorage.setItem("bmsStart",start);
-update();
-alert("تم حفظ تاريخ la relève");
-}
-update();
 </script>
 </body>
 </html>
